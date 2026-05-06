@@ -193,3 +193,43 @@ body {
     color: white;
     background-color: #E95D0F;
 }
+
+
+/* Dark mode styles */
+
+.dark-mode-button{
+    text-align: right;
+    
+}
+body.dark-mode-toggle {
+    background-color: #121212;
+    color: #ffffff;
+}
+body.dark-mode-toggle .masthead {
+    background-color: #1F1F1F;
+}
+body.dark-mode-toggle  .intro {
+    background-color: #333333;
+}
+body.dark-mode-toggle .test-wrapper {
+    border-color: #555555;
+}
+body.dark-mode-toggle #test-area{
+    color: white;
+    background-color: #1F1F1F;
+}
+body.dark-mode-toggle .scores-list {
+    background-color: #1F1F1F;
+}
+body.dark-mode-toggle #origin-text {
+    background-color: #333333;
+}
+body.dark-mode-toggle #reset {
+    color: red;
+    background-color: #1F1F1F;
+    border-color: red;
+}
+body.dark-mode-toggle #reset:hover {
+    color: white;
+    background-color: #E95D0F;
+}       

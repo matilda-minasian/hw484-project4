@@ -14,10 +14,16 @@ let wpm = 0;
 let sentences = [
     "The lake looked brown and foamy, like the water was filled with sand.",
     "The delayed train has been an unexpected event today.",
-    "The caffein was making her jittery.",
+    "The caffeine was making her jittery.",
     "The dog was barking loudly at the mailman.",
     "The sun was shining brightly in the sky.",
 ];
+
+// Display a random sentence from the array as the origin text for the typing test from the start
+originText = sentences[Math.floor(Math.random() * sentences.length)];
+document.querySelector("#origin-text p").innerHTML = originText;
+
+
 //ms to display in minutes:seconds:hundredths helper funtion
 function msToString(ms) {
     let minutes = Math.floor(ms / 60000);
@@ -50,11 +56,12 @@ function spellCheck(event) {
     let originTextMatch = originText.substring(0, textEntered.length);
 
     if (textEntered == originText) {
+        clearInterval(timer);
+        timer = null;
         let elapsed = Date.now() - startTime-1; // subtract 1ms to account for the delay in the timer update
         let seconds = elapsed / 1000;
         wpm = Math.round((originText.length / 5) / (seconds / 60)); // standard WPM calculation: (total characters / 5) / (time in minutes)
         document.querySelector("#wpm").innerHTML = "WPM: " + wpm;
-        clearInterval(timer);
         testWrapper.style.borderColor = "green";
         saveScore(elapsed);
     } else {
@@ -107,11 +114,15 @@ resetButton.addEventListener("click", reset, false);
 // save and display top 3 scores in local storage
 function saveScore(elapsedTime) {
     let scores = JSON.parse(localStorage.getItem("scores")) || [];
+    let isHighScore = scores.length < 3 || elapsedTime < scores[scores.length - 1];
     scores.push(elapsedTime);
     scores.sort((a, b) => a - b);
     scores = scores.slice(0, 3);
     localStorage.setItem("scores", JSON.stringify(scores));
     displayScores(scores);
+    if (isHighScore) {
+        confetti();
+    }
 }
 
 function displayScores(scores){
@@ -133,3 +144,19 @@ function randomSentence() {
 
 
 displayScores(JSON.parse(localStorage.getItem("scores")) || []);
+
+//dark mode toggle
+document.getElementById("dark-mode-toggle").addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode-toggle");    
+    localStorage.setItem("darkMode", document.body.classList.contains("dark-mode-toggle"));
+    if(document.body.classList.contains("dark-mode-toggle")) {
+        this.innerHTML = "Light Mode";
+    } else {
+        this.innerHTML = "Dark Mode";   
+    }
+});
+
+if (localStorage.getItem("darkMode") === "true") {
+    document.body.classList.add("dark-mode-toggle");
+    document.querySelector("#dark-mode-toggle").innerHTML = "Light Mode";
+}
